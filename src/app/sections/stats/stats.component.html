@@ -1,0 +1,23 @@
+<section class="stats-section" id="stats">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div
+        class="stat-card"
+        *ngFor="let stat of stats; let i = index"
+        [style.--stat-color]="getColorVar(stat.color)"
+        [style.--stat-bg]="getBgColor(stat.color)"
+      >
+        <div class="stat-icon" [style.background]="getBgColor(stat.color)" [style.border-color]="getColorVar(stat.color) + '30'">
+          {{ stat.icon }}
+        </div>
+        <div class="stat-number">
+          <span class="stat-value" [style.color]="getColorVar(stat.color)">
+            {{ displayValues[i] }}
+          </span>
+          <span class="stat-suffix" [style.color]="getColorVar(stat.color)">{{ stat.suffix }}</span>
+        </div>
+        <p class="stat-label">{{ isArabic() ? stat.labelAr : stat.label }}</p>
+      </div>
+    </div>
+  </div>
+</section>

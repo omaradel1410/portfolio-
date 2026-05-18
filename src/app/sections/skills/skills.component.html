@@ -1,0 +1,46 @@
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">{{ isArabic() ? 'ما أتقنه' : 'What I Know' }}</div>
+      <h2 class="section-title">{{ isArabic() ? 'المهارات التقنية' : 'Technical Skills' }}</h2>
+      <p class="section-desc">
+        {{ isArabic()
+          ? 'مجموعة تقنية شاملة تمتد عبر تطوير الواجهة الأمامية والخلفية وقواعد البيانات والنشر'
+          : 'A comprehensive tech stack spanning backend, frontend, databases, security, and deployment'
+        }}
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      <div
+        class="skill-card reveal"
+        *ngFor="let cat of skills; let i = index"
+        [style.animation-delay]="(i * 0.08) + 's'"
+        [style.--card-color]="getColorVar(cat.color)"
+        [style.--card-bg]="getBgColorVar(cat.color)"
+      >
+        <div class="skill-card-header">
+          <div class="skill-category-icon" [style.background]="getBgColorVar(cat.color)" [style.border-color]="getColorVar(cat.color) + '33'">
+            <div class="skill-dot" [style.background]="getColorVar(cat.color)"></div>
+          </div>
+          <div>
+            <h3 [style.color]="getColorVar(cat.color)">{{ isArabic() ? cat.categoryAr : cat.category }}</h3>
+            <span class="skill-count">{{ cat.skills.length }} {{ isArabic() ? 'تقنية' : 'technologies' }}</span>
+          </div>
+        </div>
+
+        <div class="skill-pills">
+          <span
+            class="skill-pill"
+            *ngFor="let skill of cat.skills"
+            [style.border-color]="getColorVar(cat.color) + '30'"
+            [style.color]="getColorVar(cat.color)"
+            [style.background]="getBgColorVar(cat.color)"
+          >
+            {{ skill }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

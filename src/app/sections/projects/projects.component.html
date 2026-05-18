@@ -1,0 +1,110 @@
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">{{ isArabic() ? 'أعمالي' : 'My Work' }}</div>
+      <h2 class="section-title">{{ isArabic() ? 'المشاريع' : 'Projects' }}</h2>
+      <p class="section-desc">
+        {{ isArabic()
+          ? 'تطبيقات على مستوى المؤسسات تم تطويرها وتسليمها للعملاء في مصر والمملكة العربية السعودية'
+          : 'Enterprise-grade applications developed and delivered to clients across Egypt and Saudi Arabia'
+        }}
+      </p>
+    </div>
+
+    <div class="projects-grid">
+      <div
+        class="project-card reveal"
+        *ngFor="let project of projects; let i = index"
+        [style.animation-delay]="(i * 0.1) + 's'"
+        (click)="openProject(project)"
+      >
+        <div class="project-header">
+          <div class="project-icon" [style.background]="getBgColor(project.color)" [style.border-color]="getColorVar(project.color) + '30'">
+            <div class="project-dot" [style.background]="getColorVar(project.color)"></div>
+          </div>
+          <div class="project-meta">
+            <div class="project-type" [style.color]="getColorVar(project.color)">
+              {{ isArabic() ? project.typeAr : project.type }}
+            </div>
+            <div *ngIf="project.region" class="project-region">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              {{ project.region }}
+            </div>
+          </div>
+        </div>
+
+        <h3 class="project-name">{{ isArabic() ? project.nameAr : project.name }}</h3>
+        <p class="project-desc">{{ isArabic() ? project.descriptionAr : project.description }}</p>
+
+        <div class="project-tech">
+          <span class="tech-tag" *ngFor="let tech of project.tech.slice(0, 4)">{{ tech }}</span>
+          <span class="tech-tag more" *ngIf="project.tech.length > 4">+{{ project.tech.length - 4 }}</span>
+        </div>
+
+        <div class="project-footer">
+          <button class="view-details">
+            {{ isArabic() ? 'عرض التفاصيل' : 'View Details' }}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" *ngIf="selectedProject" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()" *ngIf="selectedProject">
+      <button class="modal-close" (click)="closeModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <div class="modal-icon" [style.background]="getBgColor(selectedProject.color)" [style.border-color]="getColorVar(selectedProject.color) + '40'">
+          <div class="modal-dot" [style.background]="getColorVar(selectedProject.color)"></div>
+        </div>
+        <div>
+          <div class="modal-type" [style.color]="getColorVar(selectedProject.color)">
+            {{ isArabic() ? selectedProject.typeAr : selectedProject.type }}
+          </div>
+          <h2 class="modal-title">{{ isArabic() ? selectedProject.nameAr : selectedProject.name }}</h2>
+          <div class="modal-region" *ngIf="selectedProject.region">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            {{ selectedProject.region }}
+          </div>
+        </div>
+      </div>
+
+      <p class="modal-desc">{{ isArabic() ? selectedProject.descriptionAr : selectedProject.description }}</p>
+
+      <div class="modal-section">
+        <h4>{{ isArabic() ? 'الميزات الرئيسية' : 'Key Features' }}</h4>
+        <ul class="features-list">
+          <li *ngFor="let feature of (isArabic() ? selectedProject.featuresAr : selectedProject.features)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            {{ feature }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <h4>{{ isArabic() ? 'التقنيات المستخدمة' : 'Tech Stack' }}</h4>
+        <div class="modal-tech">
+          <span class="tech-tag" *ngFor="let tech of selectedProject.tech">{{ tech }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

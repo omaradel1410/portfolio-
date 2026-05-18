@@ -1,0 +1,49 @@
+<section class="section" id="education">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">{{ isArabic() ? 'خلفيتي الأكاديمية' : 'Academic Background' }}</div>
+      <h2 class="section-title">{{ isArabic() ? 'التعليم والشهادات' : 'Education & Certifications' }}</h2>
+      <p class="section-desc">
+        {{ isArabic()
+          ? 'أساس أكاديمي قوي مدعوم بتدريب مهني مكثف'
+          : 'Strong academic foundation backed by intensive professional training'
+        }}
+      </p>
+    </div>
+
+    <div class="education-grid">
+      <div
+        class="edu-card reveal"
+        *ngFor="let edu of education; let i = index"
+        [style.animation-delay]="(i * 0.15) + 's'"
+      >
+        <div class="edu-icon">{{ edu.icon }}</div>
+        <div class="edu-content">
+          <div class="edu-header">
+            <div>
+              <h3 class="edu-degree">{{ isArabic() ? edu.degreeAr : edu.degree }}</h3>
+              <p class="edu-institution">{{ isArabic() ? edu.institutionAr : edu.institution }}</p>
+            </div>
+            <span class="edu-period">{{ isArabic() ? edu.periodAr : edu.period }}</span>
+          </div>
+          <p class="edu-desc">{{ isArabic() ? edu.descriptionAr : edu.description }}</p>
+          <div class="edu-gpa" *ngIf="edu.gpa">
+            <span>GPA: {{ edu.gpa }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="courses-section reveal">
+      <h3>{{ isArabic() ? 'الدورات والتقنيات التي أتقنتها' : 'Key Courses & Technologies Mastered' }}</h3>
+      <div class="courses-grid">
+        <div class="course-item" *ngFor="let course of (isArabic() ? coursesAr : coursesEn)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          {{ course }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

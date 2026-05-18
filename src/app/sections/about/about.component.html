@@ -1,0 +1,86 @@
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">{{ isArabic() ? 'من أنا' : 'About Me' }}</div>
+      <h2 class="section-title">{{ isArabic() ? 'عمر حجازي' : 'Omar Hegazy' }}</h2>
+      <p class="section-desc">
+        {{ isArabic()
+          ? 'مطور متكامل متخصص في بناء تطبيقات الويب على مستوى المؤسسات'
+          : 'Full-Stack Developer specializing in enterprise-grade web applications'
+        }}
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="about-intro">
+          <div class="avatar">
+            <img src="assets/images/omar.jpg" alt="Omar Hegazy" />
+          </div>
+          <div>
+            <h3>{{ isArabic() ? 'عمر حجازي' : 'Omar Hegazy' }}</h3>
+            <p class="title-line">{{ isArabic() ? 'مطور متكامل | مصر' : 'Full-Stack Developer | Egypt' }}</p>
+          </div>
+        </div>
+
+        <p class="about-paragraph">
+          {{ isArabic()
+            ? 'أنا مطور برمجيات متكامل متخصص في بناء تطبيقات ويب على مستوى المؤسسات باستخدام ASP.NET Core وAngular. أقوم بتصميم وتطوير حلول برمجية قابلة للتوسع وآمنة وعالية الأداء.'
+            : 'I am a Full-Stack Software Developer specializing in building enterprise-grade web applications using ASP.NET Core and Angular. I design and develop scalable, secure, and high-performance software solutions.'
+          }}
+        </p>
+
+        <p class="about-paragraph">
+          {{ isArabic()
+            ? 'لدي خبرة واسعة في بناء أنظمة اللوجستيات والحوكمة وإدارة خدمات تقنية المعلومات والتجارة الإلكترونية، مع تركيز قوي على أنماط البنية النظيفة والأمان وتحسين الأداء.'
+            : 'I have extensive experience building logistics, GRC, IT service management, and e-commerce systems with a strong focus on clean architecture patterns, security, and performance optimization.'
+          }}
+        </p>
+
+        <p class="about-paragraph">
+          {{ isArabic()
+            ? 'عملت على مشاريع في المملكة العربية السعودية تشمل المشاعر المقدسة ومنصات BNPL وأنظمة لوجستيات الشركات الكبرى.'
+            : 'I have delivered projects across Saudi Arabia including Holy Sites IoT platforms, BNPL fintech, and enterprise logistics systems.'
+          }}
+        </p>
+
+        <div class="about-contact">
+          <a href="mailto:omarhegazy1410@gmail.com" class="contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <!-- omarhegazy1410@gmail.com -->
+          </a>
+          <span class="contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            {{ isArabic() ? 'متاح فوراً' : 'Available Immediately' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <div class="highlights-grid">
+          <div class="highlight-card reveal" *ngFor="let h of highlights; let i = index" [style.animation-delay]="(i * 0.1) + 's'">
+            <div class="highlight-icon">{{ h.icon }}</div>
+            <div class="highlight-value">{{ h.value }}</div>
+            <div class="highlight-label">{{ isArabic() ? h.labelAr : h.label }}</div>
+          </div>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-card reveal" *ngFor="let v of values; let i = index" [style.animation-delay]="(i * 0.1) + 's'">
+            <div class="value-icon">{{ v.icon }}</div>
+            <div>
+              <h4>{{ isArabic() ? v.titleAr : v.title }}</h4>
+              <p>{{ isArabic() ? v.descAr : v.desc }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

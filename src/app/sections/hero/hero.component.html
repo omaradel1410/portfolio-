@@ -1,0 +1,75 @@
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="container hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      {{ isArabic() ? 'متاح للعمل الحر والفرص الكاملة' : 'Available for Freelance & Full-time Opportunities' }}
+    </div>
+
+    <h1 class="hero-name">
+      {{ isArabic() ? 'عمر ' : 'Omar ' }}
+      <span class="gradient-text">{{ isArabic() ? 'حجازي' : 'Hegazy' }}</span>
+    </h1>
+
+    <div class="hero-title">
+      <span class="typewriter">{{ displayedTitle }}</span>
+      <span class="cursor" [class.blink]="!isTyping">|</span>
+    </div>
+
+    <p class="hero-desc">
+      {{ isArabic()
+        ? 'أبني تطبيقات ويب على مستوى المؤسسات باستخدام ASP.NET Core وAngular. متخصص في تصميم واجهات برمجة RESTful وقواعد البيانات وحلول المصادقة القابلة للتوسع.'
+        : 'Building enterprise-grade web applications with ASP.NET Core & Angular. Specialized in RESTful API design, database architecture, and scalable authentication solutions.'
+      }}
+    </p>
+
+    <div class="hero-tech-stack">
+      <span *ngFor="let tech of ['ASP.NET Core', 'Angular 17', 'C#', 'SQL Server', 'EF Core', 'JWT']" class="tech-badge">
+        {{ tech }}
+      </span>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn btn-primary" (click)="scrollTo('#projects')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
+        {{ isArabic() ? 'عرض مشاريعي' : 'View My Projects' }}
+      </button>
+      <a href="assets/cv.pdf" download="Omar_Hegazy_CV.pdf" class="btn btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        {{ isArabic() ? 'تحميل السيرة الذاتية' : 'Download CV' }}
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="stat-value">7+</span>
+        <span class="stat-label">{{ isArabic() ? 'مشروع' : 'Projects' }}</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="stat-value">2+</span>
+        <span class="stat-label">{{ isArabic() ? 'سنوات خبرة' : 'Years Exp.' }}</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="stat-value">3+</span>
+        <span class="stat-label">{{ isArabic() ? 'السعودية' : 'SA Projects' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="scroll-indicator" (click)="scrollTo('#about')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  </button>
+</section>

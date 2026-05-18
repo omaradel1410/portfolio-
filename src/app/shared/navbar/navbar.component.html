@@ -1,0 +1,53 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="navbar-container">
+    <a class="navbar-brand" (click)="scrollTo('#hero')" href="javascript:void(0)">
+      <div class="brand-icon">OH</div>
+      <span class="brand-name">
+        <span>Omar</span>
+        <span class="gradient-text">Hegazy</span>
+      </span>
+    </a>
+
+    <ul class="nav-links" [class.open]="mobileMenuOpen">
+      <li *ngFor="let link of navLinks">
+        <a
+          [href]="link.href"
+          (click)="scrollTo(link.href); $event.preventDefault()"
+        >
+          {{ isArabic() ? link.labelAr : link.label }}
+        </a>
+      </li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="lang-toggle" (click)="toggleLang()" [title]="isArabic() ? 'Switch to English' : 'التبديل للعربية'">
+        <span class="lang-icon">{{ isArabic() ? 'EN' : 'ع' }}</span>
+      </button>
+      
+      <a href="mailto:omarhegazy1410@gmail.com" class="btn btn-primary hire-btn">
+        {{ isArabic() ? 'تواصل معي' : 'Hire Me' }}
+      </a>
+      <button class="hamburger" (click)="toggleMobileMenu()" [class.open]="mobileMenuOpen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" [class.open]="mobileMenuOpen">
+    <ul>
+      <li *ngFor="let link of navLinks">
+        <a
+          [href]="link.href"
+          (click)="scrollTo(link.href); $event.preventDefault()"
+        >
+          {{ isArabic() ? link.labelAr : link.label }}
+        </a>
+      </li>
+    </ul>
+    <a href="mailto:omarhegazy1410@gmail.com" class="btn btn-primary mobile-hire-btn">
+      {{ isArabic() ? 'تواصل معي' : 'Hire Me' }}
+    </a>
+  </div>
+</nav>
